@@ -1,0 +1,6 @@
+{
+  "name": "Forever Yours — A Personal Love Keepsake",
+  "description": "An intimate, customizable digital love letter, shared memory gallery, and keepsake archive crafted for someone special.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Lora", serif;
+}
+
+:root,
+[data-theme="romantic"] {
+  --bg-canvas: #FDF8F8;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #FAF0F4;
+  --bg-pill: #F9EEF2;
+  --border-main: #EBCBD7;
+  --border-soft: #F4E3E9;
+  --text-main: #23191E;
+  --text-muted: #5C454F;
+  --text-subtle: #7C5C69;
+  --accent: #BE185D;
+  --accent-hover: #9D174D;
+  --accent-soft: #FCE7F3;
+  --gold: #B45309;
+  --on-accent: #FFFFFF;
+}
+
+[data-theme="sad"] {
+  --bg-canvas: #0B1120;
+  --bg-surface: #131C31;
+  --bg-muted: #19243D;
+  --bg-pill: #1E293B;
+  --border-main: #2D3B59;
+  --border-soft: #22304C;
+  --text-main: #F1F5F9;
+  --text-muted: #CBD5E1;
+  --text-subtle: #94A3B8;
+  --accent: #F472B6;
+  --accent-hover: #EC4899;
+  --accent-soft: rgba(244, 114, 182, 0.16);
+  --gold: #FBBF24;
+  --on-accent: #0B1120;
+}
+
+[data-theme="love"] {
+  --bg-canvas: #FFF9F8;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #FDF0EE;
+  --bg-pill: #FCE8E6;
+  --border-main: #F5C2C0;
+  --border-soft: #FAE1DF;
+  --text-main: #291013;
+  --text-muted: #663338;
+  --text-subtle: #8C4E54;
+  --accent: #B91C1C;
+  --accent-hover: #991B1B;
+  --accent-soft: #FEE2E2;
+  --gold: #B45309;
+  --on-accent: #FFFFFF;
+}
+
+[data-theme="pyaar"] {
+  --bg-canvas: #FFF8F3;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #FDF0E6;
+  --bg-pill: #FCE9DC;
+  --border-main: #F3CFAF;
+  --border-soft: #F9E5D3;
+  --text-main: #2B1810;
+  --text-muted: #6B4431;
+  --text-subtle: #8B5E47;
+  --accent: #C2410C;
+  --accent-hover: #9A3412;
+  --accent-soft: #FFEDD5;
+  --gold: #A16207;
+  --on-accent: #FFFFFF;
+}
+
+[data-theme="aap_aur_main"] {
+  --bg-canvas: #FAF7FC;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F3ECF8;
+  --bg-pill: #EDE3F5;
+  --border-main: #DFCCE9;
+  --border-soft: #EFE3F5;
+  --text-main: #22162B;
+  --text-muted: #5A456B;
+  --text-subtle: #78608B;
+  --accent: #7E22CE;
+  --accent-hover: #6B21A8;
+  --accent-soft: #F3E8FF;
+  --gold: #B45309;
+  --on-accent: #FFFFFF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-prose {
+    font-family: var(--font-serif);
+  }
+
+  [dir="rtl"] body,
+  [dir="rtl"] .font-prose,
+  [dir="rtl"] .font-display {
+    font-family: var(--font-urdu);
+    line-height: 2.1;
+  }
+
+  @keyframes gentleHugPulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.022);
+    }
+  }
+
+  @keyframes floatPetal {
+    0% {
+      transform: translateY(-10%) translateX(0) rotate(0deg);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.75;
+    }
+    85% {
+      opacity: 0.75;
+    }
+    100% {
+      transform: translateY(105vh) translateX(28px) rotate(140deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes candleFlicker {
+    0%, 100% {
+      transform: scaleY(1) scaleX(1);
+      opacity: 0.95;
+    }
+    50% {
+      transform: scaleY(1.12) scaleX(0.92);
+      opacity: 1;
+    }
+  }
+
+  @keyframes pageEnter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes roseOffer {
+    0% {
+      opacity: 0;
+      transform: translateY(18px) scale(0.94);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes romanticMotionLoop {
+    0% {
+      transform: scale(1.03) translate3d(0px, 0px, 0);
+    }
+    50% {
+      transform: scale(1.1) translate3d(-12px, -8px, 0);
+    }
+    100% {
+      transform: scale(1.03) translate3d(0px, 0px, 0);
+    }
+  }
+
+  .animate-hug-embrace {
+    animation: gentleHugPulse 4.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  .animate-petal-fall {
+    animation: floatPetal linear infinite;
+  }
+
+  .animate-candle-flicker {
+    animation: candleFlicker 1.4s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+
+  .animate-page-enter {
+    animation: pageEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-rose-offer {
+    animation: roseOffer 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-romantic-loop {
+    animation: romanticMotionLoop 18s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .animate-hug-embrace,
+    .animate-petal-fall,
+    .animate-candle-flicker,
+    .animate-page-enter,
+    .animate-rose-offer,
+    .animate-romantic-loop {
+      animation: none !important;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
